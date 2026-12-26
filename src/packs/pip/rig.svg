@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="shell" x2=".25" y2="1"><stop stop-color="white"/><stop offset=".54" stop-color="#ecf7ff"/><stop offset=".75" stop-color="#bdd2e8"/><stop offset="1" stop-color="#7791b3"/></linearGradient>
+ <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#415370"/><stop offset=".45" stop-color="#13243b"/><stop offset="1" stop-color="#081323"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#73fff2"/><stop offset="1" stop-color="#00deca"/></radialGradient>
+</defs>
+<g id="tail">
+ <path d="M88 116 Q132 148 143 92" fill="none" stroke-width="8"/>
+ <path d="M88 115 Q132 147 143 92" fill="none" stroke="#7d98bc" stroke-width="3"/>
+ <path d="M134 96 Q132 83 151 72 Q156 94 145 100Z" fill="url(#shell)"/>
+ <path d="M139 92 L148 80 L145 94Z" fill="#20fbdc" stroke="none"/>
+</g>
+<g id="foot">
+ <rect x="57" y="119" width="17" height="24" rx="7" fill="url(#glass)"/>
+ <path d="M55 134 Q64 129 74 135 L75 146 Q69 151 50 147 Q47 140 55 134Z" fill="url(#shell)"/>
+ <path d="M53 144 H71" stroke="#25ffe4"/>
+</g>
+<g id="body">
+ <path d="M58 91 Q45 131 80 132 Q115 131 102 91Z" fill="url(#shell)"/>
+ <path d="M65 98 L70 116 Q80 126 90 116 L95 98" fill="url(#glass)"/>
+ <path d="M74 110 L80 115 L86 110" fill="none" stroke="#40ffdb" stroke-width="4"/>
+</g>
+<g id="arm">
+ <circle cx="52" cy="103" r="9" fill="#344461"/>
+ <path d="M42 102 Q52 98 57 108 Q53 132 41 126 Q34 122 42 102Z" fill="url(#shell)"/>
+ <path d="M42 117 L49 119" stroke="#01d6ca"/>
+</g>
+<g id="head">
+ <path d="M79 30 Q84 12 99 11" fill="none" stroke-width="5"/>
+ <circle cx="100" cy="11" r="7" fill="url(#light)"/>
+ <rect x="17" y="48" width="126" height="35" rx="14" fill="url(#glass)"/>
+ <path d="M22 59 V72 M138 59 V72" stroke="#3affe1" stroke-width="4"/>
+ <path d="M27 61 Q27 21 78 20 Q130 19 133 58 C136 90 120 102 80 102 C41 102 25 94 27 61Z" fill="url(#shell)"/>
+ <path d="M41 42 Q52 27 78 27" fill="none" stroke="white" stroke-width="5"/>
+</g>
+<g id="visor">
+ <path d="M35 70 C35 46 49 42 80 42 S125 46 125 70 Q124 94 80 94 Q36 94 35 70Z" fill="url(#glass)" stroke="#566f8a"/>
+ <path d="M43 60 Q47 48 70 48" fill="none" stroke="#647d97"/>
+ <path d="M44 79 H51 M109 79 H116" stroke="#ff97ac" stroke-width="4"/>
+ <path d="M74 78 Q80 84 86 78" fill="none" stroke="#60ffe6"/>
+</g>
+<g id="eyes" fill="url(#light)" stroke="none">
+ <rect x="52" y="56" width="13" height="20" rx="7"/>
+ <rect x="95" y="56" width="13" height="20" rx="7"/>
+ <path d="M56 62 V65 M99 62 V65" stroke="white"/>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "name": "sidekick",
+  "productName": "Sidekick",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc && esbuild src/ui.tsx --loader:.svg=text --bundle --minify --outfile=dist/ui.js --define:process.env.NODE_ENV=\\\"production\\\"",
+    "start": "npm run build && electron .",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "smoke":"electron tests/smoke.cjs",
+    "test:lifecycle":"node tests/lifecycle.cjs"
+  },
+  "dependencies": {"react":"19.3.1","react-dom":"19.3.1"},
+  "devDependencies": {
+    "electron":"45.8.2","typescript":"5.9.3","esbuild":"0.28.2",
+    "@types/react":"^19.2.0","@types/react-dom":"^19.2.3","@types/node":"^24.9.0"
+  }
+}

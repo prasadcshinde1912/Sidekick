@@ -1,0 +1,68 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {join}=require('node:path')
+const {mkdtempSync,readFileSync,rmSync}=require('node:fs')
+const {tmpdir}=require('node:os')
+const {randomUUID}=require('node:crypto')
+const {intent,initial}=require('../dist/assistant')
+const {delivery,sendWhatsApp}=require('../dist/whatsapp')
+const {Vault,normalize,reply}=require('../dist/provider')
+const {parseFiles,publish}=require('../dist/coding')
+test('commands have narrow deterministic routing',()=>{
+  assert.equal(intent('Walk left.'),'Walk left')
+  assert.equal(intent('stop walking'),'Idle')
+  assert.equal(intent('open calculator'),'calculator')
+  assert.equal(intent('build a website for cats'),'code')
+  assert.equal(intent('do not open calculator'),'chat')
+  assert.equal(intent('Open WhatsApp, find Ada, send Hello.'),'whatsapp')
+})
+test('WhatsApp requires one exact match and a returned message ID',async t=>{
+  const account={phoneId:'123456',version:'v23.0',contacts:'Ada = +12025550123'}
+  const request='Open WhatsApp, find Ada, send Hello.'
+  const item=delivery(request,account)
+  assert.equal(item.message,'Hello.')
+  assert.throws(()=>delivery(request,{...account,contacts:account.contacts+'\nAda = +12025550124'}))
+  assert.throws(()=>delivery(request.replace('Ada','Ad'),account))
+  t.mock.method(global,'fetch',async(url,options)=>{
+    assert.equal(url,'https://graph.facebook.com/v23.0/123456/messages')
+    const body=JSON.parse(options.body)
+    assert.equal(body.to,'12025550123')
+    assert.equal(body.text.body,'Hello.')
+    return Response.json({})
+  })
+  await assert.rejects(sendWhatsApp(account,randomUUID(),item,new AbortController().signal),/No message ID/)
+})
+test('session keys stay off disk and cannot be reused on a different endpoint',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'sidekick-key-'))
+  t.after(()=>rmSync(dir,{recursive:true}))
+  const file=join(dir,'provider.json'),key=randomUUID()
+  const vault=new Vault(file,{isEncryptionAvailable:()=>false})
+  assert.equal(vault.save(initial,key).keyState,'session')
+  assert(!readFileSync(file,'utf8').includes(key))
+  assert(!JSON.stringify(vault.profile()).includes(key))
+  assert.throws(()=>vault.resolve({...initial,provider:'compatible',url:'https://example.org'}))
+  assert.throws(()=>normalize({...initial,provider:'compatible',url:'http://example.org'}))
+})
+test('streaming supports fragmented UTF-8 and blocks a key echoed across events',async t=>{
+  const key=randomUUID()
+  let values=['नम','स्ते']
+  t.mock.method(global,'fetch',async()=>new Response(new ReadableStream({start(c){
+    const events=values.map(content=>'data: '+JSON.stringify({choices:[{delta:{content}}]})+'\r\n\r\n').join('')
+    for(const b of Buffer.from(events+'data: [DONE]\n\n'))c.enqueue(Uint8Array.of(b))
+    c.close()
+  }})))
+  let received=''
+  const run=()=>reply({config:initial,key},[],new AbortController().signal,s=>{received+=s})
+  assert.equal(await run(),'नमस्ते')
+  values=[key.slice(0,8),key.slice(8)]
+  await assert.rejects(run(),/privacy/)
+  assert.equal(received,'नमस्ते')
+})
+test('reviewed project files must be new and flat',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'sidekick-publish-'))
+  t.after(()=>rmSync(dir,{recursive:true}))
+  const parse=name=>parseFiles(JSON.stringify({files:[{name,content:'example'}]}))
+  for(const name of ['../x.js','.env','a.sh','NUL.txt','folder/a.ts'])assert.throws(()=>parse(name))
+  const target=await publish(dir,parse('index.html'),()=>{})
+  assert.equal(readFileSync(join(target,'index.html'),'utf8'),'example')
+})

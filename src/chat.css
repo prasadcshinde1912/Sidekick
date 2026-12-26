@@ -1,0 +1,63 @@
+.wheel{width:352px;height:414px;position:relative;user-select:none}
+.wheel button{position:absolute;translate:-50% -50%;width:77px;height:77px;border-radius:50%;flex-direction:column;background:radial-gradient(ellipse at 40% 0%,#33485d,#101927 87%);border:1px solid #69819b;color:#effaff;font-size:11px;gap:6px;padding:0;white-space:nowrap}
+.wheel svg{color:var(--mint)}
+.wheel button:hover,.wheel button:focus-visible{background:#264e51;border-color:var(--mint)}
+@media(prefers-reduced-motion:no-preference){
+  .wheel:not(.still) button{animation:appear .24s cubic-bezier(.17,.82,.32,1.32) backwards}
+  .wheel:not(.still) button:is(:hover,:focus-visible) svg{animation:bob .75s ease-in-out infinite alternate}
+}
+@keyframes appear{from{opacity:0;scale:.55;rotate:-20deg}}
+@keyframes bob{to{transform:translateY(-4px) rotate(8deg)}}
+.bar{display:flex;align-items:center;gap:8px}
+.bubble{display:flex;flex-direction:column;gap:10px;position:absolute;inset:6px;background:linear-gradient(155deg,#182332,#10141d 60%);border-radius:22px;border:1px solid #465669;padding:14px}
+.bubble strong{font-size:16px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bubble button,.connections button{height:32px;font-size:12px;padding:0 10px}
+.bubble .bar>button[aria-label]{font-size:18px;min-width:32px;padding:0 7px}
+.bubble button:hover{color:var(--mint)}
+.bubble .primary,.connections .primary{background:var(--mint);color:#06201b;border-color:transparent}
+.bubble .primary:hover,.connections .primary:hover{color:black;background:#adffed}
+button:disabled{opacity:.55;cursor:default}
+.conversation,.bubble pre{flex:1;overflow:auto;scrollbar-width:thin;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.bubble pre{font-size:12px}
+.bubble .grip{position:absolute;z-index:1;touch-action:none}
+.grip.n,.grip.s{left:18px;right:18px;height:10px}
+.grip.w,.grip.e{top:18px;bottom:18px;width:10px}
+.grip.n,.grip.nw,.grip.ne{top:0}
+.grip.s,.grip.sw,.grip.se{bottom:0}
+.grip.w,.grip.nw,.grip.sw{left:0}
+.grip.e,.grip.ne,.grip.se{right:0}
+.grip.nw,.grip.ne,.grip.sw,.grip.se{width:18px;height:18px}
+.grip.se::after{content:'';position:absolute;right:6px;bottom:6px;width:9px;height:9px;border:solid #7990a5;border-width:0 2px 2px 0;border-bottom-right-radius:8px}
+.conversation{min-height:0;min-width:0;line-height:1.6;scrollbar-color:#526478 transparent}
+.conversation .assistant,.conversation .info,.conversation .user,.conversation .error{max-width:calc(100% - 12px)}
+.conversation pre{margin:8px 0;background:#0b111c;border:1px solid #364357;border-radius:8px;padding:11px;white-space:pre;overflow:auto;overflow-wrap:normal;font:13px/1.55 ui-monospace,monospace;tab-size:2}
+.bubble>pre{font-size:13px}
+@media(min-width:480px){.bubble{padding:18px;gap:14px}.conversation{font-size:16px}.conversation pre,.bubble>pre{font-size:14px}}
+.conversation>div:not(.starters){padding:10px 12px;border-radius:14px 14px 14px 3px;width:fit-content;margin:7px 12px 7px 0;background:#212c3b}
+.conversation .user{margin-left:auto!important;margin-right:0!important;border-radius:14px 14px 3px 14px!important;background:#1b4946!important}
+.conversation .error{color:#ffb7ae}
+.conversation .info,.task{color:var(--mint)}
+.starters{padding:24px 2px 0}
+.starters p,.connections p,.connections small{color:#b6c5d9;font-size:13px;line-height:1.55}
+.starters button{display:inline-flex;margin:3px 5px 3px 0}
+.task{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble form{background:#0e141d;border:1px solid #3c495b;border-radius:14px;padding:6px}
+.bubble input{flex:1;background:transparent;border:0;min-width:0;cursor:text;height:31px}
+.bubble input:focus-visible{outline:none}
+.bubble form:focus-within{border-color:var(--mint)}
+.bubble button[aria-pressed=true],.connections button[aria-pressed=true]{color:var(--mint);background:#204340}
+.connections{max-height:calc(100vh - 150px);overflow:auto;scrollbar-width:thin;padding:4px 12px 6px 2px}
+.connections .bar{margin-bottom:12px;flex-wrap:wrap}
+.connections fieldset{border:0;padding:0;margin:0;min-width:0}
+.connections label,.connections small,.connections summary{display:block;font-size:13px;margin-bottom:12px}
+.connections summary{cursor:pointer;color:var(--mint)}
+.connections input:not([type=checkbox]),.connections select,.connections textarea{display:block;margin-top:5px;background:#1c202a;color:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;cursor:text;font:inherit}
+.connections select{cursor:pointer;appearance:auto}
+.connections .check{display:flex;align-items:center;gap:6px;margin-left:12px}
+.connections .cli .models{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow:auto;scrollbar-width:thin;margin:0 0 12px}
+.connections .cli .models button{justify-content:space-between;height:auto;min-height:32px;padding:6px 10px;text-align:left;font-weight:500;overflow-wrap:anywhere}
+.connections .cli .models button[aria-pressed=true]{border-color:var(--mint);background:#204340;color:var(--mint)}
+.connections .cli .models em{font-style:normal;font-size:11px;color:#06201b;background:var(--mint);border-radius:8px;padding:1px 7px;flex:none}
+.connections .cli .models small{margin:4px 0}
+.connections [role=status]{color:var(--mint)}
+@media(max-width:520px){.app header{padding:0 9px}.app header .status{display:none}.app header h1{margin-right:auto}.app header button{font-size:12px;padding:0 7px}}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff5aa"/><stop offset=".48" stop-color="#ffc344"/><stop offset="1" stop-color="#ed591a"/></linearGradient>
+ <linearGradient id="iron" x2=".5" y2="1"><stop stop-color="#7186a2"/><stop offset=".45" stop-color="#364360"/><stop offset="1" stop-color="#182139"/></linearGradient>
+</defs>
+<g id="tail">
+ <path d="M71 94 Q108 71 150 108 L130 107 L148 134 Q119 137 93 118Z" fill="#c13834"/>
+ <path d="M92 96 Q126 94 135 120" stroke="#ff7752" fill="none"/>
+</g>
+<g id="foot">
+ <path d="M54 116 H76 L74 148 H47 L48 141 L56 136Z" fill="url(#iron)"/>
+ <path d="M50 132 L65 138 L75 133 L72 122 L55 119Z" fill="url(#gold)"/>
+</g>
+<g id="body">
+ <path d="M48 93 L80 87 L112 93 L99 130 H61Z" fill="url(#iron)"/>
+ <path d="M53 98 L80 111 L107 98 L100 116 L80 125 L60 116Z" fill="url(#gold)"/>
+ <path d="M80 101 L90 112 L80 122 L70 112Z" fill="#fff8bf"/>
+</g>
+<g id="arm">
+ <rect x="34" y="102" width="23" height="29" rx="10" fill="url(#iron)"/>
+ <path d="M30 109 L38 89 L56 90 L62 104 L47 115Z" fill="url(#gold)"/>
+ <path d="M37 119 L52 124" stroke="#fa933a"/>
+</g>
+<g id="head">
+ <path d="M31 69 Q24 13 80 13 Q136 13 129 69 L110 94 L80 104 L50 94Z" fill="url(#iron)"/>
+</g>
+<g id="visor">
+ <path d="M36 63 L17 15 L55 47 L80 53 L105 47 L143 15 L124 63 L125 82 L107 94 L110 68 L80 81 L50 68 L53 94 L35 82Z" fill="url(#gold)"/>
+ <path d="M80 6 L98 32 L80 68 L62 32Z" fill="url(#gold)"/>
+ <path d="M80 15 L81 54 L68 32Z" fill="#fff3a6" stroke="none"/>
+ <path d="M47 54 L80 68 L113 54 L108 78 L80 88 L52 78Z" fill="#11162b"/>
+ <path d="M58 88 L80 77 L102 88 L80 103Z" fill="url(#iron)"/>
+ <path d="M73 89 L80 92 L87 89" stroke="#ffb441" fill="none"/>
+</g>
+<g id="eyes" fill="#fff8b0" stroke="#ff912e">
+ <path d="M51 61 L74 70 Q56 80 51 61Z M109 61 L86 70 Q104 80 109 61Z"/>
+</g>
+</svg>
