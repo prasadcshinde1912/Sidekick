@@ -1,5 +1,5 @@
 # Sidekick
-An open-source animated AI desktop companion for Windows, Linux and macOS, powered by your choice of cloud AI models.
+An open-source animated AI desktop companion powered by your choice of cloud AI models. **Linux-tested beta; Windows and macOS are planned compatibility targets and remain unverified.**
 
 ## Release status
 
@@ -42,18 +42,6 @@ npm start
 
 `npm ci` installs the exact dependency versions in `package-lock.json`.
 `npm start` builds TypeScript and the UI bundle, then launches Electron.
-
-To check a change:
-
-```sh
-npm test                 # type-check, build, validate settings and packs
-npm run smoke            # launch Electron with temporary preferences; write PNGs
-npm run test:lifecycle   # five launches, close/reopen, hide/show, quit and destroy
-```
-
-Run desktop tests in a graphical session. The smoke check targets X11,
-Windows, macOS or Hyprland with layer-shell. See [engineering notes](docs/architecture.md)
-for Wayland dependencies, test limitations and the optional isolated click test.
 
 ### Develop
 
