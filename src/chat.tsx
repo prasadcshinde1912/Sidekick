@@ -186,7 +186,9 @@ export function Conversation({s,page}:{s:State,page:Panel}){
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d={s.expanded?'M3 14h7v7m11-11h-7V3M3 21l7-7M21 3l-7 7':'M3 14v7h7M21 10V3h-7M3 21l7-7M21 3l-7 7'}/>
         </svg></button>
-      <button aria-label="AI settings" onClick={()=>api.action('ai')}>⚙</button>
+      <button aria-label="AI settings" title="AI settings" onClick={()=>api.action('ai')}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 4v6M7 14v6"/></svg>
+      </button>
       <button aria-label="Dismiss" onClick={()=>api.action('dismiss')}>×</button></div>
     {review?<><pre tabIndex={0}>{review}</pre><div className="bar">
       <button onClick={()=>api.assistant({type:'review',accept:false})}>Discard</button>

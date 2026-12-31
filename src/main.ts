@@ -12,6 +12,7 @@ import {createInterface} from 'node:readline'
 
 const wayland=process.platform==='linux' && !!(process.env.WAYLAND_DISPLAY || process.env.XDG_SESSION_TYPE==='wayland')
 const file=join(app.getPath('userData'),'preferences.json')
+const appIcon=join(__dirname,'../icon.png')
 let settings:BrowserWindow, overlay:BrowserWindow, tray:Tray
 let panel:BrowserWindow|undefined,agent:Agent|undefined,shown:Panel|undefined
 let panelReady=false
@@ -164,7 +165,7 @@ function showPanel(page:Panel='chat'){
   }
   if(!panel||!live(panel)){
     panelReady=false
-    const win=panel=new BrowserWindow({width:pw,height:ph,show:false,frame:false,resizable:true,
+    const win=panel=new BrowserWindow({width:pw,height:ph,show:false,frame:false,resizable:true,icon:appIcon,
       transparent:true,alwaysOnTop:true,skipTaskbar:true,hasShadow:false,
       webPreferences:{offscreen:!!(wayland&&helper),sandbox:true,nodeIntegration:false,contextIsolation:true,
         backgroundThrottling:false,preload:join(__dirname,'preload.js')}})
@@ -424,11 +425,13 @@ function hitTest(){
 let interactive=false
 function windowFor(companion:boolean){
   const win=new BrowserWindow({
-    width:companion?state.size:934,height:companion?state.size:660,
+    icon:appIcon,
+    width:companion?state.size:Math.min(1080,Math.max(370,screen.getPrimaryDisplay().workArea.width-24)),
+    height:companion?state.size:Math.min(700,Math.max(480,screen.getPrimaryDisplay().workArea.height-24)),
     minWidth:companion?undefined:370,minHeight:companion?undefined:480,
     frame:!companion,transparent:companion,alwaysOnTop:companion,focusable:!companion,
     skipTaskbar:companion,resizable:!companion,hasShadow:!companion,show:false,
-    backgroundColor:companion?'#00000000':'#12151b',autoHideMenuBar:true,
+    backgroundColor:companion?'#00000000':'#0c0e10',autoHideMenuBar:true,
     webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,
       backgroundThrottling:!companion,preload:join(__dirname,'preload.js')}
   })
@@ -454,6 +457,7 @@ function launch(){
     'mediaTypes' in d&&d.mediaTypes?.length===1&&d.mediaTypes[0]==='audio'))
   session.defaultSession.setPermissionCheckHandler((w,p,_origin,d)=>p==='media'&&mic(w)&&d.mediaType==='audio')
   Menu.setApplicationMenu(null)
+  if(process.platform==='darwin')app.dock?.setIcon(appIcon)
   state.displays=displays()
   settings=windowFor(false)
   // Observe actual presses without consuming them. Focus changes alone are

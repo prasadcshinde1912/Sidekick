@@ -1,181 +1,136 @@
+<img align="right" width="96" height="96" src="./icon.svg" alt="Sidekick Swift mark" />
+
 # Sidekick
-An open-source animated AI desktop companion for Windows, Linux and macOS, powered by your choice of cloud AI models.
 
-## Release status
+**An open-source animated desktop companion with AI chat, voice and approval-based tasks.**
 
-Sidekick is a **Linux-tested beta**. The companion, action wheel, settings, local animation and OpenCode/OpenAI-compatible chat paths have been validated on Linux (X11 and Hyprland/Wayland). **Windows and macOS are unverified** — they may build and run, but packaging, Electron sandbox behavior and the Wayland dock helper have not been tested there. Contributions and reports for those platforms are welcome.
+Choose a character, let it explore your screen, and talk to it when you need a hand. Sidekick runs as a local Electron desktop app; AI requests use the provider you configure.
 
-## Milestone 2 · desktop companion
+> **Linux-tested beta (v0.1).** Debian 13 with X11 and Hyprland/Wayland has been tested. Windows and macOS are target platforms, not verified release builds. No installer is provided yet; run from source.
 
-Movement and the action wheel work offline. Left-click the companion to talk,
-or right-click for eight actions. Select **Settings → AI settings** to connect
-a cloud model. No local language model runs.
+![Sidekick settings in Electron, showing the companion and character controls](docs/settings.png)
 
-![All six walking styles, with moving ground marks and edge turns](docs/gaits.gif)
+## What you can do
 
-![Settings rendered in Electron](docs/settings.png)
+- **Make the desktop your own.** Six original characters with distinct walking styles, nine poses, motion controls, a custom name and configurable size. Drag the companion, pause or hide it, enable click-through, and use its action wheel.
+- **Chat with your chosen AI.** Connect OpenCode CLI, OpenCode Zen / Console or a compatible HTTPS API. Chat streams responses in a resizable bubble. Local character controls need no model or internet connection.
+- **Speak and listen.** Chat language preferences include English, Hindi and Marathi. Local system speech voices or an approved compatible cloud speech service can read replies; cloud dictation requires a compatible API provider.
+- **Generate code safely.** Use OpenCode to generate a small, new project in a selected workspace with a plan and source review before creating files.
+- **Send an authorized WhatsApp Business message.** Configure consenting contacts, review the exact recipient and message, then approve the send. This is not automated access to a personal WhatsApp account.
 
-Ren is a martial artist, Kaede a swordfighter, Lyra a sorcerer and Kuro a ninja.
-Use the magnifier in the preview to see expressions and costume details up
-close. A saved Yuna selection migrates to Lyra.
+![Six original Sidekick walking styles](docs/gaits.gif)
 
-![Original character portraits](docs/portraits.png)
+Original artwork: **Pip**, **Sol**, **Ren** (martial artist), **Kaede** (swordfighter), **Lyra** (sorcerer), and **Kuro** (ninja). Import your own licensed PNG sprite pack through **Character → Custom → Import folder**, using the [sprite pack format](docs/sprites.md). Imported packs retain their own licenses.
 
-[Animated preview of the nine poses](docs/characters.gif) ·
-[Live Hyprland walking capture](docs/hyprland-walk.gif) ·
-[Wayland drag test](docs/drag.png)
+[Character gallery](docs/portraits.png) · [Nine animated poses](docs/characters.gif) · [Hyprland walking capture](docs/hyprland-walk.gif)
 
-**Custom → Import folder** adds a local PNG sprite sheet and manifest to a
-separate library. See the [sprite pack format](docs/sprites.md). Imported
-artwork retains its own license and never becomes part of the bundled packs.
+## Getting started
 
-## Installation
-
-Use Node.js 22.12+ with npm and a graphical desktop. Electron needs its
-standard desktop runtime libraries and a working Chromium sandbox. The first
-install/launch downloads dependencies and the platform Electron binary.
+You need **Node.js 22.12 or newer**, npm, Git and a graphical desktop with Electron's runtime libraries and a working Chromium sandbox. The first installation downloads dependencies and the Electron binary.
 
 ```sh
+git clone https://github.com/prasadcshinde1912/Sidekick.git
+cd Sidekick
 npm ci
 npm start
 ```
 
-`npm ci` installs the exact dependency versions in `package-lock.json`.
-`npm start` builds TypeScript and the UI bundle, then launches Electron.
+`npm ci` installs the locked dependencies. `npm start` builds TypeScript and the UI bundle, then launches Electron. Quit any existing Sidekick instance before relaunching after an update.
 
-To check a change:
+### Linux / Hyprland
 
-```sh
-npm test                 # type-check, build, validate settings and packs
-npm run smoke            # launch Electron with temporary preferences; write PNGs
-npm run test:lifecycle   # five launches, close/reopen, hide/show, quit and destroy
-```
+The optional Wayland layer-shell helper uses GTK 3, Cairo and Python. On Debian, the required packages are `python3-gi`, `python3-gi-cairo`, `gir1.2-gtk-3.0` and `libgtk-layer-shell0`. The app itself does not require privileged installation. Missing layer-shell support falls back to the settings preview (**Window dock**). X11 requires a compositing window manager for per-pixel transparency. See [architecture and Linux requirements](docs/architecture.md).
 
-Run desktop tests in a graphical session. The smoke check targets X11,
-Windows, macOS or Hyprland with layer-shell. See [engineering notes](docs/architecture.md)
-for Wayland dependencies, test limitations and the optional isolated click test.
+### Companion controls
 
-### Develop
+- Left-click the companion to talk. Right-click for the eight-action wheel, or drag to move it. Choose **Walk left/right**, and it slows and reverses at screen edges.
+- In **Character**, select your pack, size (80–140 logical pixels), animation speed, walk speed (30–240 logical pixels/s), and reduce-motion preference. Changes save automatically.
+- In **Settings**, choose a display or enable click-through to pass pointer input to the desktop. Reopen the app from the tray.
+- Drag the chat bubble edges or use its compact/expanded button; sizes are remembered independently. Scroll up to pause automatic scrolling, or return to the bottom to follow a reply.
+- Keyboard navigation is supported, including tab selection and action-wheel arrows. On Wayland, focus remains compositor-controlled. Exact character placement requires a pointer.
+- Closing the settings window normally keeps Sidekick running. Use the power button or the tray's **Quit Sidekick** to exit.
 
-Build and test commands assume [Installation](#installation) has been run.
-
-```sh
-npm test                 # type-check, build, validate settings and packs
-npm run smoke            # launch Electron with temporary preferences; write PNGs
-npm run test:lifecycle   # five launches, close/reopen, hide/show, quit and destroy
-node tests/opencode.cjs  # optional: real OpenCode v2 CLI against localhost fixture
-```
-
-Run desktop tests in a graphical session. The smoke check targets X11,
-Windows, macOS or Hyprland with layer-shell. See [engineering notes](docs/architecture.md)
-for Wayland dependencies, test limitations and the optional isolated click test.
-
-### Controls
-
-- Choose **Walk left** or **Walk right** to cross the current screen. Adjust
-  **Walk speed** (30–240 logical pixels/s) independently of animation speed.
-  The companion slows, rests briefly and reverses at the edges. Pick Idle to stop.
-- Drag the character to reposition it. Right-click for the action wheel.
-  Use arrows to cycle, Enter to choose and Escape to dismiss. On Wayland,
-  keyboard focus is compositor-controlled; click the input to focus it.
-- Left-click to chat. Drag an edge or corner to resize, or use the diagonal
-  arrows to switch between compact and expanded views. Each view remembers
-  its size. Scroll up to pause automatic scrolling while an answer arrives;
-  return to the bottom to follow it again. Fenced code scrolls horizontally.
-- The display selector moves the companion between screens. **Click through**
-  passes all clicks to the desktop and disables dragging and right-click.
-  Use the tray to switch it off.
-- Change size (80–140 logical pixels), speed, name or motion preferences.
-  Clear the name to use the current pack's default. Preferences save automatically.
-- Pause from the preview or tray. Hide leaves the preview available. Closing
-  settings keeps the companion running; the power button or **Quit Sidekick**
-  in the tray exits. Launching again opens chat.
-- Keyboard: Tab through controls, Space on buttons/switches, arrows on ranges
-  and menus. Reduce motion or the OS preference freezes each pose. All primary
-  settings work without dragging. Exact placement still requires a pointer.
+## AI, voice and tasks
 
 ### Cloud and task setup
 
-- Choose **OpenCode Zen / Console** (paid model), **OpenAI compatible**, or
-  **OpenCode CLI**. Zen and compatible require a trusted HTTPS API base, a
-  model ID and your key; keys use Electron `safeStorage` with an OS key store
-  or stay in memory for this session. **Forget** removes the saved key. Keep
-  credentials out of messages.
-- **OpenCode CLI** uses the official OpenCode v2 CLI with your existing
-  OpenCode login — no separate API key is stored by Sidekick. Choose from the
-  searchable list of available models (free models are marked Free). Provider
-  quotas and usage limits still apply; Sidekick never bypasses them. Chat and
-  coding each require explicit approval before any request is sent. Voice
-  transcription and cloud speech are not available in CLI mode; choose an
-  API-key provider for those features.
-- Chat requires `chat/completions` streaming with SSE `[DONE]`. Approving
-  sends the new message and up to 12 previous chat messages. Clear resets
-  this in-memory history. Local commands include `walk left`, `stop walking`
-  and `open calculator` (separate confirmation).
-- Choose English, Hindi or Marathi. Hold the mic for up to 30 seconds,
-  approve transcription and review the draft before sending. Enable
-  **Speak replies** for local system voices or separately approved cloud
-  speech. The provider must support `audio/transcriptions` (WebM) and/or
-  `audio/speech` (MP3) with the configured model and language. Chat access
-  alone does not guarantee audio support. Text remains available.
-- For `build a website` or `/code DESCRIPTION`, install OpenCode v2 on
-  `PATH`. Choose a workspace, review the plan and approve generation. With an
-  API-key provider, OpenCode runs standalone with a temporary home, tools
-  denied and the selected provider. With **OpenCode CLI**, the official CLI
-  uses your existing OpenCode login in an isolated config directory that denies
-  tools, MCP servers, plugins and skills. It may make multiple model requests.
-  Review the returned source before creating up to 12 new flat files under a
-  fresh `sidekick-*` folder. No existing project context, overwrite, delete,
-  install, execution or deploy operations are supported. Inspect generated
-  code before running it. The CLI is trusted software, not an OS sandbox.
-- **WhatsApp** uses Meta's WhatsApp Business Cloud API. Supply the sender
-  phone number ID, supported Graph version, authorized messaging token and
-  consenting contacts, one `Name = +internationalNumber` per line. These
-  contacts are local plaintext. `Open WhatsApp, find Ada, send Hello` requires
-  one exact name match and confirmation of sender, number and message.
-  This sends through the API, without driving a personal desktop account.
-  Meta's customer service window and account restrictions apply. A returned
-  message ID means accepted; delivery is unverified. Check uncertain sends
-  before retrying.
+Open the **AI** tab:
 
-## Permissions
+| Provider | Setup | Cost and limits |
+| --- | --- | --- |
+| OpenCode CLI | Install the official OpenCode v2 CLI on `PATH` and sign in using your existing OpenCode account. Select a listed model. | No separate Sidekick key; free models are marked Free when their ID ends in `-free`. Provider quotas still apply. |
+| OpenCode Zen / Console | Enter your API key and model ID for its configured HTTPS endpoint. | Provider billing and quota apply. |
+| OpenAI-compatible | Enter a trusted HTTPS API base, model ID and key. | Costs, availability and compatibility depend on your provider. |
 
-Sidekick requires no compositor rules, input injection, global shortcuts, screen
-capture permissions or privileged installation. On Linux the optional Wayland dock
-helper (`linux/dock.py`) uses GTK 3, Cairo and gtk-layer-shell to draw an
-alpha-shaped layer surface; on Debian it needs `python3-gi`,
-`python3-gi-cairo`, `gir1.2-gtk-3.0` and `libgtk-layer-shell0`. Missing support
-falls back to the settings preview.
+Sidekick itself is MIT-licensed and free to run. **AI services are not universally free**: selecting a paid model can incur charges. Sidekick does not bypass quotas or provide unlimited credits. Choose **Test connection** only when you are comfortable with its short approved model request.
 
-- **Microphone:** a short permission window appears only after you request
-  transcription, and you review the draft before sending.
-- **Cloud speech:** local system voices or separately approved cloud speech; never
-  enabled without your approval.
-- **OpenCode CLI:** uses your existing OpenCode login in an isolated config
-  directory that denies tools, MCP servers, plugins, skills and websearch. No API
-  key is stored by Sidekick.
-- **API-key providers:** keys use Electron `safeStorage` with the OS key store, or
-  stay in memory for this session. **Forget** removes the saved key.
-- **WhatsApp:** contacts are local plaintext; messages go through Meta's WhatsApp
-  Business Cloud API, not a personal desktop account.
+Chat with an API-key provider requires streaming `chat/completions` (SSE). Approved requests include the new message and up to 12 prior messages. Clear resets Sidekick's in-memory conversation. CLI chat uses the official OpenCode adapter instead. Chat and code requests wait for your approval.
 
-Keep credentials out of chat messages.
+Open the **Voice** tab for English, Hindi or Marathi, speech settings and the reply toggle. Hold the chat mic for up to 30 seconds, approve transcription, then edit/review the transcript before sending. Speech uses a suitable local system voice if available or separately approved cloud speech. The API provider must support `audio/transcriptions` (WebM) and/or `audio/speech` (MP3). OpenCode CLI mode does not support cloud audio; text chat works without it. Language preferences do not guarantee that a provider or system voice supports that language.
 
-## Known provider timeouts
+Local commands include `walk left`, `stop walking` and `open calculator` (the calculator launch asks for confirmation).
 
-All timeouts are approximate and depend on your connection and provider quota:
+### Code generation
+
+For `build a website` or `/code DESCRIPTION`, install OpenCode v2 on `PATH`. Choose a workspace, approve the plan and generation, then review the returned source. Sidekick can create up to 12 new flat files in a new `sidekick-*` directory. It does not read or overwrite existing projects, install dependencies, execute generated code, delete files or deploy websites.
+
+OpenCode runs with an isolated configuration denying tools, MCP servers, plugins and skills. CLI mode uses your existing OpenCode login; API-key mode uses the configured provider and a temporary home. Coding can trigger multiple model requests. OpenCode is trusted software, **not an OS sandbox**. Inspect generated code before running it.
+
+### WhatsApp Business
+
+In the **Settings** tab, supply the Cloud API sender phone-number ID, supported Graph version, authorized messaging token and consenting contacts (one `Name = +internationalNumber` per line). The command `Open WhatsApp, find Ada, send Hello` requires an exact name match and explicit confirmation of the sender, number and message.
+
+Meta's account rules and customer service window apply. A returned message ID means accepted by the API, not confirmed delivery. Check an uncertain send before retrying.
+
+## Privacy and permissions
+
+- No screen capture, global shortcuts, compositor rules or input injection are required by the app. The optional Wayland helper uses a local pipe and alpha-shaped layer surface.
+- API keys and WhatsApp tokens use Electron `safeStorage` with a supported OS-backed key store, or remain in memory for the session. They are not stored as plaintext. **Forget** removes the saved credential.
+- Your OpenCode login is managed by OpenCode; Sidekick does not store a separate key in CLI mode. AI requests are sent to the selected provider only after approval.
+- Character preferences and chat dimensions are stored locally. The WhatsApp contacts file is local **plaintext**; only add consenting contacts. The chat history in Sidekick is in memory. External providers or OpenCode may have separate data retention policies.
+- Microphone access is scoped to requested transcription; the transcript is reviewed before sending. Cloud speech requests are separately approved.
+- The renderer disables network connections with its content security policy; provider calls and credential storage run in the main process through a scoped IPC bridge.
+
+Never share real keys, tokens or private contacts in chat, screenshots, logs, issues or commits. See [security and provider architecture](docs/architecture.md#security-and-providers).
+
+## Known limitations
+
+- Windows/macOS packaging, final compositor behavior and multi-monitor enumeration need further validation. Unsupported Wayland compositors use the preview fallback.
+- Model availability, inference speed, speech support and quotas depend on the selected provider. Errors are reported instead of bypassing quotas.
+- Coding is limited to proposed new files, and WhatsApp is limited to the Business Cloud API. Sidekick is not an unrestricted desktop automation agent.
+
+Approximate provider request timeouts:
 
 | Path | Timeout |
-|------|---------|
-| OpenAI-compatible / Zen chat streaming | 120 s |
-| OpenCode CLI chat | 120 s (default) |
-| OpenCode model list | 20 s |
-| Coding (`/code`, `build a website`) | 180 s |
+| --- | --- |
+| API/Zen chat or OpenCode CLI chat | 120 s |
+| OpenCode model listing | 20 s |
+| Code generation | 180 s |
 | WhatsApp send | 30 s |
 
-A timeout surfaces as a clear provider error (`provider.no-route` → unavailable
-model, `provider.free-limit`/429 → quota reached). Provider quotas and usage
-limits still apply; Sidekick never bypasses them. Approval is required before
-any chat or coding request is sent.
+## Development and contributions
 
-Original artwork and source are distributed under the existing [MIT license](LICENSE).
+React + TypeScript + Electron, bundled with esbuild; animated artwork is rendered with Canvas. See the [architecture](docs/architecture.md) and [sprite format](docs/sprites.md).
+
+After installation:
+
+```sh
+npm test                 # build and run automated regression tests
+npm run smoke            # graphical desktop smoke check with temporary preferences
+npm run test:lifecycle   # isolated app lifecycle tests
+```
+
+A focused renderer test uses a synthetic profile and makes no external AI requests:
+
+```sh
+npm run build
+node_modules/.bin/electron --ozone-platform=headless tests/settings-redesign.cjs
+```
+
+Run graphical input/compositor checks only in the dedicated test environments documented in [architecture.md](docs/architecture.md). The optional `node tests/opencode.cjs` uses the real CLI with a localhost fixture. Never point virtual input tests at an active personal desktop.
+
+Bug reports and pull requests are welcome. Include your OS, compositor, Node/Electron versions, reproduction steps and redacted error output; keep dependency and behavioral changes focused. Use original or appropriately licensed artwork only.
+
+## License
+
+Source code and original included artwork are distributed under the [MIT License](LICENSE). Third-party dependencies and imported sprites retain their own licenses.

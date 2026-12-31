@@ -1,4 +1,4 @@
-# Sidekick M2
+# Sidekick architecture
 
 ## Window ownership
 
@@ -8,6 +8,9 @@ in Electron's user data directory via a temporary file. Position, visibility,
 pause and pose are session controls. `src/preload.ts` exposes the narrow IPC
 bridge. Settings, character and the lazy action panel use the same local React bundle with different URL hashes.
 Build output goes to ignored `dist/`. Keep the repository assets alongside it.
+The settings and chat headers load `icon.svg`; the main process sets the native
+window and macOS dock image from `icon.png` and the tray image from `tray.png`.
+The Swift mark is independent of companion artwork.
 
 On Windows, macOS and X11 the frameless transparent companion is non-focusable.
 The first frame triggers `showInactive`. A 16 ms timer compares the cursor
